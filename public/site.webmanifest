@@ -1,0 +1,16 @@
+{
+  "name": "Gentlemen Cut & Stitch | Gurugram Boutiques",
+  "short_name": "Gentlemen Cut & Stitch",
+  "description": "Authorized Raymond & Siyaram dealer offering bespoke tailoring and imported fabrics across Gurugram.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f8f6",
+  "theme_color": "#111113",
+  "icons": [
+    {
+      "src": "/images/brand-logo.jpeg",
+      "sizes": "184x61",
+      "type": "image/jpeg"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Monochrome architectural palette (never pure #000 or #fff) */
+  --color-canvas: #f8f8f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0efec;
+  --color-ink: #111113;
+  --color-ink-muted: #55555c;
+  --color-line: #e2e1dc;
+  --color-accent: #9e1b24;
+  --color-accent-ink: #fdfcfb;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f8f8f6;
+  --bg-surface: #fafaf8;
+  --bg-surface-elevated: #f1f0ec;
+  --text-primary: #111113;
+  --text-secondary: #525259;
+  --border-subtle: #e0dfd9;
+  --border-strong: #1c1c20;
+  --accent-crimson: #9e1b24;
+  --btn-bg: #111113;
+  --btn-fg: #f8f8f6;
+  --btn-hover: #27272c;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #0b0b0d;
+  --bg-surface: #131316;
+  --bg-surface-elevated: #1b1b20;
+  --text-primary: #f4f4f1;
+  --text-secondary: #a1a1aa;
+  --border-subtle: #26262c;
+  --border-strong: #e4e4e7;
+  --accent-crimson: #d93843;
+  --btn-bg: #f4f4f1;
+  --btn-fg: #0b0b0d;
+  --btn-hover: #dfdfd9;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvb;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Same-document View Transitions tuning */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.34s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.38s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Focus ring consistency for WCAG AA */
+:focus-visible {
+  outline: 2px solid var(--accent-crimson);
+  outline-offset: 3px;
+}
+
+/* Tactile active press */
+.tactile-press:active {
+  transform: translateY(-1px) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-press:active {
+    transform: none;
+  }
+}
