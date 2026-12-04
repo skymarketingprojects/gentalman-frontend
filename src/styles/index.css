@@ -108,3 +108,21 @@ body {
     transform: none;
   }
 }
+
+/* Hide Netlify injected badge iframe, badge, and card */
+#nl-badge-frame,
+iframe[id*="nl-badge"],
+iframe[title*="Powered by Netlify"],
+#nl-badge,
+.nl-badge,
+#nl-card,
+.nl-card,
+[aria-label*="Powered by Netlify"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  clip-path: inset(100%) !important;
+}

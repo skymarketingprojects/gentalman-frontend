@@ -74,6 +74,21 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (() => {
+        const h = () => {
+          const e =
+            document.getElementById("nl-badge-frame") ||
+            document.querySelector('iframe[title*="Netlify"]');
+          if (e) e.remove();
+        };
+        h();
+        new MutationObserver(h).observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
