@@ -55,9 +55,7 @@
           "Wedding Shirts",
           "Raymond Showroom",
           "Expert Styling"
-        ],
-        "image": "/images/gmb-sec109-post.jpg",
-        "imageAlt": "Wedding Season black shirt collection update from Gentlemen Cut n Stich Sector 109 Google Business Profile"
+        ]
       },
       "services": [
         "Bespoke Suit & Blazer Tailoring",
@@ -65,8 +63,10 @@
         "Wedding & Party Menswear",
         "Personal Measurement & Fitting"
       ],
-      "image": "/images/gmb-sec109-main.jpg",
-      "imageAlt": "Exterior storefront of Gentlemen Cut n Stich Raymond Shop CG-118 at Conscient One Mall, Sector 109, Gurugram"
+      "image": "/images/Sector-109.png",
+      "imageWidth": 1672,
+      "imageHeight": 941,
+      "imageAlt": "Showroom collage of Gentlemen Cut n Stich Raymond Shop at Conscient One Mall, Sector 109, Gurugram"
     },
     {
       "slug": "sector-70",
@@ -112,9 +112,7 @@
           "In-House Stitching",
           "Wedding Suits",
           "Custom Shirts"
-        ],
-        "image": "/images/gmb-sec70-post.jpg",
-        "imageAlt": "Wedding Season black shirt collection update from Gentlemen Cut N Stich Sector 70 Google Business Profile"
+        ]
       },
       "services": [
         "Authorized Raymond & Siyaram Suitings",
@@ -122,8 +120,10 @@
         "Daily Formal & Casual Shirts",
         "Wedding & Festive Wear Tailoring"
       ],
-      "image": "/images/gmb-sec70-main.jpg",
-      "imageAlt": "Showroom interior and tailoring display at Gentlemen Cut N Stich Raymond Store, Reach 3 Roads, Sector 70, Gurugram"
+      "image": "/images/Sector-70.png",
+      "imageWidth": 1122,
+      "imageHeight": 1402,
+      "imageAlt": "Showroom collage of Gentlemen Cut N Stich Raymond Store at Reach 3 Roads, Sector 70, Gurugram"
     },
     {
       "slug": "sector-83",
@@ -166,9 +166,7 @@
           "Sapphire 83 Mall",
           "Custom Ethnic Wear",
           "Home Service"
-        ],
-        "image": "/images/gmb-sec83-post.jpg",
-        "imageAlt": "Wedding Season black shirt collection update from Gentlemen Cut n Stich Sector 83 Google Business Profile"
+        ]
       },
       "services": [
         "Custom Textile Garments & Accessories",
@@ -176,8 +174,10 @@
         "Wedding & Festive Shirt Collection",
         "Home Measurement & Fitting Service"
       ],
-      "image": "/images/gmb-sec83-main.jpg",
-      "imageAlt": "Storefront of Gentlemen Cut n Stich Raymond Shop G-116 at Sapphire 83 Mall, Sector 83, Gurugram"
+      "image": "/images/Sector-83.png",
+      "imageWidth": 1122,
+      "imageHeight": 1402,
+      "imageAlt": "Showroom collage of Gentlemen Cut n Stich Raymond Shop at Sapphire 83 Mall, Sector 83, Gurugram"
     },
     {
       "slug": "sector-67",
@@ -218,9 +218,7 @@
           "Imported Fabrics",
           "Men's & Women's Wear",
           "Bespoke Suiting"
-        ],
-        "image": "/images/web-gallery-2.jpg",
-        "imageAlt": "Tailored suit lapel and pocket square from Gentlemen Cut and Stitch official website"
+        ]
       },
       "services": [
         "Imported Suiting & Luxury Shirting",
@@ -228,8 +226,10 @@
         "Boardroom & Formal Suit Craft",
         "Celebration & Wedding Attire"
       ],
-      "image": "/images/web-sec70-alt.jpg",
-      "imageAlt": "Raymond Gentlemen Cut n Stich branded boutique counter and shopping bag from the official website"
+      "image": "/images/Sector-67.png",
+      "imageWidth": 1122,
+      "imageHeight": 1402,
+      "imageAlt": "Showroom collage of Gentlemen Cut and Stitch boutique at M3M Urbana Premium, Sector 67, Gurugram"
     }
   ]
 }

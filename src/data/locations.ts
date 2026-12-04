@@ -12,8 +12,6 @@ export interface OwnerUpdate {
   ctaLabel: string;
   ctaHref: string;
   tags: string[];
-  image: string;
-  imageAlt: string;
 }
 
 export interface LocationItem {
@@ -47,6 +45,8 @@ export interface LocationItem {
   ownerUpdate: OwnerUpdate;
   services: string[];
   image: string;
+  imageWidth: number;
+  imageHeight: number;
   imageAlt: string;
 }
 

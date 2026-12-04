@@ -230,16 +230,18 @@ function LocationCard({
         <img
           src={location.image}
           alt={location.imageAlt}
-          width={960}
-          height={720}
+          width={location.imageWidth}
+          height={location.imageHeight}
           loading={index === 0 ? "eager" : "lazy"}
           style={
             isTransitioning
               ? { viewTransitionName: "loc-hero-image" }
               : undefined
           }
-          className={`w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025] ${
-            isLead ? "aspect-[4/3] lg:max-h-[460px] lg:h-full" : "aspect-[4/5]"
+          className={`w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.025] ${
+            location.imageWidth > location.imageHeight
+              ? "aspect-[16/9] lg:h-full"
+              : "aspect-[4/5]"
           }`}
         />
       </a>

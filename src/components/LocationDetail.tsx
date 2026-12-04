@@ -225,15 +225,19 @@ export function LocationDetail({
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 lg:self-center">
               <div className="overflow-hidden rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]">
                 <img
                   src={location.image}
                   alt={location.imageAlt}
-                  width={1080}
-                  height={1350}
+                  width={location.imageWidth}
+                  height={location.imageHeight}
                   style={{ viewTransitionName: "loc-hero-image" }}
-                  className="aspect-[4/5] max-h-[540px] w-full object-cover object-top"
+                  className={`w-full object-cover object-center ${
+                    location.imageWidth > location.imageHeight
+                      ? "aspect-[16/9]"
+                      : "aspect-[4/5] max-h-[540px]"
+                  }`}
                 />
               </div>
             </div>
@@ -365,29 +369,16 @@ export function LocationDetail({
             className="space-y-8 lg:col-span-7"
           >
             <article className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
-              <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-                <div className="min-w-0 flex-1">
-                  <span className="font-mono text-xs text-[var(--accent-crimson)] uppercase tracking-wider">
-                    {location.ownerUpdate.posted}
-                  </span>
-                  <h2 className="mt-3 font-[var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
-                    {location.ownerUpdate.headline}
-                  </h2>
-                  <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-[var(--text-secondary)]">
-                    {location.ownerUpdate.body}
-                  </p>
-                </div>
-
-                <div className="shrink-0 overflow-hidden rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] sm:w-36">
-                  <img
-                    src={location.ownerUpdate.image}
-                    alt={location.ownerUpdate.imageAlt}
-                    width={1080}
-                    height={1350}
-                    loading="lazy"
-                    className="aspect-[4/5] w-full object-cover"
-                  />
-                </div>
+              <div>
+                <span className="font-mono text-xs text-[var(--accent-crimson)] uppercase tracking-wider">
+                  {location.ownerUpdate.posted}
+                </span>
+                <h2 className="mt-3 font-[var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+                  {location.ownerUpdate.headline}
+                </h2>
+                <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-[var(--text-secondary)]">
+                  {location.ownerUpdate.body}
+                </p>
               </div>
 
               <div className="mt-6 flex flex-wrap gap-2">
