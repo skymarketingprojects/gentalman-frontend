@@ -4,7 +4,6 @@ export const SITE_URL = rawData.siteUrl.replace(/\/+$/, "");
 
 function buildStoreSchema(location) {
   const canonicalUrl = `${SITE_URL}/locations/${location.slug}`;
-  const opens = location.opensAt10 ? "10:00" : "11:00";
 
   const schema = {
     "@type": "ClothingStore",
@@ -36,7 +35,7 @@ function buildStoreSchema(location) {
           "Saturday",
           "Sunday",
         ],
-        opens,
+        opens: "11:00",
         closes: "21:00",
       },
     ],

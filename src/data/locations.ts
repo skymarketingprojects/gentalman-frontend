@@ -32,7 +32,6 @@ export interface LocationItem {
   shortAddress: string;
   hoursToday: string;
   hoursNote: string;
-  opensAt10: boolean;
   hasWheelchairParking: boolean;
   phone: string;
   phoneNote?: string;

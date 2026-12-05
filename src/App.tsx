@@ -83,9 +83,27 @@ export function App() {
     });
   }, []);
 
+  const scrollToDirectory = useCallback(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const el = document.getElementById("directory");
+    if (el) {
+      el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
+      document
+        .getElementById("directory-heading")
+        ?.focus({ preventScroll: true });
+    }
+  }, []);
+
   const navigateWithTransition = useCallback(
-    (targetSlug: string | null) => {
-      if (targetSlug === currentSlug) return;
+    (targetSlug: string | null, scrollTarget?: "directory") => {
+      if (targetSlug === currentSlug) {
+        if (targetSlug === null && scrollTarget === "directory") {
+          scrollToDirectory();
+        }
+        return;
+      }
 
       const updateHistory = () => {
         const nextUrl = targetSlug ? `/locations/${targetSlug}` : "/";
@@ -131,17 +149,25 @@ export function App() {
 
         transition.finished.finally(() => {
           setTransitioningSlug(null);
-          document.getElementById("page-heading")?.focus();
+          if (scrollTarget === "directory") {
+            scrollToDirectory();
+          } else {
+            document.getElementById("page-heading")?.focus();
+          }
         });
       } else {
         updateHistory();
         commit();
         window.requestAnimationFrame(() => {
-          document.getElementById("page-heading")?.focus();
+          if (scrollTarget === "directory") {
+            scrollToDirectory();
+          } else {
+            document.getElementById("page-heading")?.focus();
+          }
         });
       }
     },
-    [currentSlug]
+    [currentSlug, scrollToDirectory]
   );
 
   const activeLocation = currentSlug ? getLocationBySlug(currentSlug) : null;
@@ -154,6 +180,7 @@ export function App() {
           theme={theme}
           onToggleTheme={toggleTheme}
           onNavigateHome={() => navigateWithTransition(null)}
+          onNavigateLocations={() => navigateWithTransition(null, "directory")}
         />
 
         {activeLocation ? (

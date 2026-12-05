@@ -15,12 +15,11 @@ interface LocationsIndexProps {
   transitioningSlug: string | null;
 }
 
-type FilterMode = "all" | "gmb" | "early" | "parking";
+type FilterMode = "all" | "gmb" | "parking";
 
 const FILTERS: { id: FilterMode; label: string }[] = [
   { id: "all", label: "All Boutiques" },
   { id: "gmb", label: "GMB Verified" },
-  { id: "early", label: "Opens 10 AM" },
   { id: "parking", label: "Wheelchair Parking" },
 ];
 
@@ -35,8 +34,6 @@ export function LocationsIndex({
     switch (activeFilter) {
       case "gmb":
         return LOCATIONS.filter((l) => l.gmbVerified);
-      case "early":
-        return LOCATIONS.filter((l) => l.opensAt10);
       case "parking":
         return LOCATIONS.filter((l) => l.hasWheelchairParking);
       default:
@@ -105,13 +102,14 @@ export function LocationsIndex({
       <section
         id="directory"
         aria-labelledby="directory-heading"
-        className="mx-auto max-w-[1400px] px-4 py-14 sm:px-8 md:py-20"
+        className="mx-auto max-w-[1400px] scroll-mt-[68px] px-4 py-14 sm:px-8 md:py-20"
       >
         <div className="flex flex-col gap-6 border-b border-[var(--border-subtle)] pb-8 md:flex-row md:items-end md:justify-between">
           <div>
             <h2
               id="directory-heading"
-              className="font-[var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+              tabIndex={-1}
+              className="font-[var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--text-primary)] outline-none sm:text-3xl"
             >
               All Gurugram Locations
             </h2>

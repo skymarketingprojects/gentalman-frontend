@@ -6,6 +6,7 @@ interface NavbarProps {
   theme: "light" | "dark";
   onToggleTheme: () => void;
   onNavigateHome: () => void;
+  onNavigateLocations: () => void;
 }
 
 export function Navbar({
@@ -13,6 +14,7 @@ export function Navbar({
   theme,
   onToggleTheme,
   onNavigateHome,
+  onNavigateLocations,
 }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/92 backdrop-blur-md">
@@ -48,10 +50,10 @@ export function Navbar({
           className="flex items-center gap-3 sm:gap-6"
         >
           <a
-            href="/"
+            href="/#directory"
             onClick={(e) => {
               e.preventDefault();
-              onNavigateHome();
+              onNavigateLocations();
             }}
             aria-current={currentSlug === null ? "page" : undefined}
             className={`whitespace-nowrap border-b-2 py-1 text-sm font-medium transition-colors ${

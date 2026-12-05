@@ -8,10 +8,10 @@
     "phones": ["+91 96494 17777", "+91 99907 35000", "+91 76655 13139"],
     "primaryPhoneHref": "tel:+919649417777",
     "websiteUrl": "https://gentlemencutnstich.in/",
-    "hoursSummary": "Monday - Sunday: 11:00 AM - 9:00 PM (Sec 109 opens 10:00 AM)",
+    "hoursSummary": "Timings for shop: 11:00 AM - 9:00 PM (Monday - Sunday)",
     "socials": {
-      "facebook": "https://www.facebook.com/profile.php?id=61560113177159",
-      "instagram": "https://www.instagram.com/gentlemancutnstich/?hl=en"
+      "facebook": "https://www.facebook.com/profile.php?id=61595548486525",
+      "instagram": "https://www.instagram.com/gentlemencutnstich_official"
     }
   },
   "locations": [
@@ -29,9 +29,8 @@
       "gmbVerified": true,
       "address": "Ground Floor, Shop No. CG - 118, Conscient One Mall, Dwarka Expy, Sector 109, Gurugram, Pawala Khasrupur, Haryana 122006",
       "shortAddress": "CG-118, Conscient One Mall, Dwarka Expy, Sector 109",
-      "hoursToday": "10:00 AM - 9:00 PM",
-      "hoursNote": "GMB active schedule: 10:00 AM - 9:00 PM",
-      "opensAt10": true,
+      "hoursToday": "11:00 AM - 9:00 PM",
+      "hoursNote": "Monday - Sunday: 11:00 AM - 9:00 PM",
       "hasWheelchairParking": false,
       "phone": "096494 17777",
       "phoneHref": "tel:+919649417777",
@@ -85,7 +84,6 @@
       "shortAddress": "GF-MZ-14, Reach 3 Roads, opposite Sector 69, Sector 70",
       "hoursToday": "11:00 AM - 9:00 PM",
       "hoursNote": "Monday - Sunday: 11:00 AM - 9:00 PM",
-      "opensAt10": false,
       "hasWheelchairParking": true,
       "phone": "096494 17777",
       "phoneHref": "tel:+919649417777",
@@ -142,7 +140,6 @@
       "shortAddress": "GF-116, Sapphire 83 Mall, Sector 83",
       "hoursToday": "11:00 AM - 9:00 PM",
       "hoursNote": "Monday - Sunday: 11:00 AM - 9:00 PM",
-      "opensAt10": false,
       "hasWheelchairParking": false,
       "phone": "+91 96494 17777",
       "phoneNote": "Direct phone is not listed on Google Maps; calls route via main concierge desk",
@@ -195,7 +192,6 @@
       "shortAddress": "R3-042, M3M Urbana Premium, Golf Course Extension Road, Sector 67",
       "hoursToday": "11:00 AM - 9:00 PM",
       "hoursNote": "Monday - Sunday: 11:00 AM - 9:00 PM (per official website)",
-      "opensAt10": false,
       "hasWheelchairParking": false,
       "phone": "+91 96494 17777 / 76655 13139",
       "phoneHref": "tel:+919649417777",
