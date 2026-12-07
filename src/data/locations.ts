@@ -43,15 +43,22 @@ export interface LocationItem {
   accessibility: AccessibilityFeature[];
   ownerUpdate: OwnerUpdate;
   services: string[];
+  keywords: string[];
   image: string;
   imageWidth: number;
   imageHeight: number;
   imageAlt: string;
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export const SITE_URL: string = rawData.siteUrl;
 export const BRAND_INFO = rawData.brand;
 export const LOCATIONS: LocationItem[] = rawData.locations;
+export const FAQS: FaqItem[] = rawData.faqs;
 
 export function getLocationBySlug(slug: string): LocationItem | undefined {
   return LOCATIONS.find((loc) => loc.slug === slug);

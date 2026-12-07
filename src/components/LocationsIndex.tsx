@@ -8,7 +8,7 @@ import {
   SealCheck,
   Star,
 } from "@phosphor-icons/react";
-import { LOCATIONS, LocationItem } from "../data/locations";
+import { FAQS, LOCATIONS, LocationItem } from "../data/locations";
 
 interface LocationsIndexProps {
   onSelectLocation: (slug: string, triggerEl?: HTMLElement | null) => void;
@@ -47,24 +47,24 @@ export function LocationsIndex({
   };
 
   return (
-    <main className="min-h-[calc(100dvh-68px)]">
+    <main id="main-content" className="min-h-[calc(100dvh-68px)]">
       {/* Asymmetric Split Hero (fits initial viewport, max 4 text elements) */}
       <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 px-4 pt-10 pb-14 sm:px-8 md:pt-14 md:pb-16 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs font-medium tracking-[0.18em] text-[var(--accent-crimson)] uppercase">
-              The Raymond Shop
+              The Raymond Shop · Gurugram
             </p>
             <h1
               id="page-heading"
               tabIndex={-1}
               className="mt-4 font-[var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--text-primary)] leading-[1.06] outline-none sm:text-5xl"
             >
-              Four Ateliers. One Tailored Standard.
+              Bespoke Tailoring &amp; Raymond Boutiques in Gurugram.
             </h1>
             <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-[var(--text-secondary)]">
-              Select a showroom below to inspect hours, directions,
-              accessibility, and the latest store dispatches.
+              Explore four Gurugram showrooms for custom suits, imported
+              fabrics, store hours, and verified directions.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
@@ -87,7 +87,7 @@ export function LocationsIndex({
             <div className="overflow-hidden rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]">
               <img
                 src="/images/web-hero.jpg"
-                alt="Bespoke embroidered black bandhgala suit worn by a model at Gentlemen Cut and Stitch"
+                alt="Bespoke embroidered black bandhgala suit tailored by Gentlemen Cut & Stitch, The Raymond Shop in Gurugram"
                 width={1066}
                 height={1600}
                 fetchPriority="high"
@@ -178,6 +178,43 @@ export function LocationsIndex({
           </div>
         )}
       </section>
+
+      {/* Frequently Asked Questions (synced with FAQPage JSON-LD) */}
+      <section
+        id="faq"
+        aria-labelledby="faq-heading"
+        className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+      >
+        <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-8 md:py-16">
+          <div className="max-w-[54ch]">
+            <p className="font-mono text-xs font-medium tracking-[0.18em] text-[var(--accent-crimson)] uppercase">
+              Store Information
+            </p>
+            <h2
+              id="faq-heading"
+              className="mt-2 font-[var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+            >
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <dl className="mt-8 grid grid-cols-1 gap-x-12 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] lg:grid-cols-2 lg:divide-y-0">
+            {FAQS.map((faq) => (
+              <div
+                key={faq.question}
+                className="border-b border-[var(--border-subtle)] py-6"
+              >
+                <dt className="font-[var(--font-display)] text-base font-semibold text-[var(--text-primary)]">
+                  {faq.question}
+                </dt>
+                <dd className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {faq.answer}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
     </main>
   );
 }
@@ -231,6 +268,7 @@ function LocationCard({
           width={location.imageWidth}
           height={location.imageHeight}
           loading={index === 0 ? "eager" : "lazy"}
+          decoding="async"
           style={
             isTransitioning
               ? { viewTransitionName: "loc-hero-image" }

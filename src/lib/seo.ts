@@ -35,17 +35,36 @@ function upsertJsonLd(data: unknown) {
 }
 
 export function applyRouteSeo(location: LocationItem | undefined) {
-  const { title, description, canonical, image, jsonLd } = getSeoPayload(location ?? null);
+  const {
+    title,
+    description,
+    keywords,
+    canonical,
+    image,
+    imageAlt,
+    imageWidth,
+    imageHeight,
+    geoPosition,
+    icbm,
+    jsonLd,
+  } = getSeoPayload(location ?? null);
 
   document.title = title;
   upsertCanonical(canonical);
   upsertMeta("name", "description", description);
+  upsertMeta("name", "keywords", keywords);
+  upsertMeta("name", "geo.position", geoPosition);
+  upsertMeta("name", "ICBM", icbm);
   upsertMeta("property", "og:title", title);
   upsertMeta("property", "og:description", description);
   upsertMeta("property", "og:url", canonical);
   upsertMeta("property", "og:image", image);
+  upsertMeta("property", "og:image:alt", imageAlt);
+  upsertMeta("property", "og:image:width", String(imageWidth));
+  upsertMeta("property", "og:image:height", String(imageHeight));
   upsertMeta("name", "twitter:title", title);
   upsertMeta("name", "twitter:description", description);
   upsertMeta("name", "twitter:image", image);
+  upsertMeta("name", "twitter:image:alt", imageAlt);
   upsertJsonLd(jsonLd);
 }

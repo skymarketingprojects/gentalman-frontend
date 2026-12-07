@@ -45,18 +45,39 @@ export function LocationDetail({
   };
 
   return (
-    <main className="min-h-[calc(100dvh-68px)]">
+    <main id="main-content" className="min-h-[calc(100dvh-68px)]">
       {/* Top Breadcrumb + Hero Split */}
       <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
         <div className="mx-auto max-w-[1400px] px-4 pt-8 pb-14 sm:px-8 md:pt-10 md:pb-16">
-          <button
-            type="button"
-            onClick={onNavigateHome}
-            className="tactile-press inline-flex items-center gap-2 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium tracking-wide text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-3 text-xs"
           >
-            <ArrowLeft size={14} weight="regular" aria-hidden="true" />
-            <span>Back to All Locations</span>
-          </button>
+            <ol className="flex flex-wrap items-center gap-2 text-[var(--text-secondary)]">
+              <li>
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateHome();
+                  }}
+                  className="tactile-press inline-flex items-center gap-2 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 font-medium tracking-wide text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
+                >
+                  <ArrowLeft size={14} weight="regular" aria-hidden="true" />
+                  <span>All Locations</span>
+                </a>
+              </li>
+              <li aria-hidden="true" className="font-mono text-[var(--text-secondary)]">
+                /
+              </li>
+              <li
+                aria-current="page"
+                className="font-mono font-medium text-[var(--text-primary)]"
+              >
+                {location.shortName}
+              </li>
+            </ol>
+          </nav>
 
           <div className="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
@@ -232,6 +253,7 @@ export function LocationDetail({
                   alt={location.imageAlt}
                   width={location.imageWidth}
                   height={location.imageHeight}
+                  fetchPriority="high"
                   style={{ viewTransitionName: "loc-hero-image" }}
                   className={`w-full object-cover object-center ${
                     location.imageWidth > location.imageHeight

@@ -30,9 +30,10 @@ export function Navbar({
         >
           <img
             src="/images/brand-logo.jpeg"
-            alt="Gentlemen Cut and Stitch logo"
+            alt="Gentlemen Cut & Stitch — The Raymond Shop logo"
             width={112}
             height={37}
+            decoding="async"
             className="h-9 w-auto shrink-0 rounded-[2px] border border-[var(--border-subtle)] object-contain bg-[#0b0b0d]"
           />
           <div className="hidden min-w-0 sm:block">

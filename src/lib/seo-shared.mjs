@@ -2,6 +2,10 @@ import rawData from "../data/locations.json" with { type: "json" };
 
 export const SITE_URL = rawData.siteUrl.replace(/\/+$/, "");
 
+const DEFAULT_GEO = { lat: 28.4595, lng: 77.0266 };
+const HOME_HERO_ALT =
+  "Bespoke embroidered black bandhgala suit tailored by Gentlemen Cut & Stitch, The Raymond Shop in Gurugram";
+
 function buildStoreSchema(location) {
   const canonicalUrl = `${SITE_URL}/locations/${location.slug}`;
 
@@ -10,11 +14,17 @@ function buildStoreSchema(location) {
     "@id": `${canonicalUrl}#store`,
     name: location.title,
     alternateName: location.hindiName || undefined,
+    description: `${rawData.brand.name} (${rawData.brand.subtitle}) at ${location.mall}, ${location.sector}. Authorized dealer of Raymond and Siyaram fabrics with in-house bespoke tailoring.`,
     url: canonicalUrl,
     image: `${SITE_URL}${location.image}`,
+    keywords: location.keywords.join(", "),
     telephone: "+91-96494-17777",
     email: rawData.brand.email,
     priceRange: "$$",
+    areaServed: {
+      "@type": "City",
+      name: "Gurugram",
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: location.address,
@@ -39,12 +49,31 @@ function buildStoreSchema(location) {
         closes: "21:00",
       },
     ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${location.shortName} Tailoring & Fabric Services`,
+      itemListElement: location.services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service,
+        },
+      })),
+    },
     hasMap: location.mapsUrl,
     parentOrganization: {
       "@id": `${SITE_URL}/#organization`,
     },
     sameAs: [rawData.brand.socials.instagram, rawData.brand.socials.facebook],
   };
+
+  if (location.accessibility.length > 0) {
+    schema.amenityFeature = location.accessibility.map((feat) => ({
+      "@type": "LocationFeatureSpecification",
+      name: feat.label,
+      value: feat.available,
+    }));
+  }
 
   if (location.coordinates) {
     schema.geo = {
@@ -72,10 +101,25 @@ function buildOrganizationSchema() {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: rawData.brand.name,
+    alternateName: [rawData.brand.subtitle, "Gentlemen Cut n Stich"],
+    description:
+      "Authorized dealer of Raymond and Siyaram brands offering bespoke tailoring, imported suiting-shirting fabrics, and personal fittings across Gurugram.",
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/images/brand-logo.jpeg`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/images/brand-logo.jpeg`,
+      width: 184,
+      height: 61,
+    },
     email: rawData.brand.email,
     telephone: "+91-96494-17777",
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+91-96494-17777",
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["English", "Hindi"],
+    },
     sameAs: [
       rawData.brand.socials.instagram,
       rawData.brand.socials.facebook,
@@ -83,18 +127,58 @@ function buildOrganizationSchema() {
   };
 }
 
+function buildWebSiteSchema() {
+  return {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: `${rawData.brand.name} — ${rawData.brand.subtitle}`,
+    url: `${SITE_URL}/`,
+    inLanguage: "en-IN",
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  };
+}
+
 export function getSeoPayload(location) {
   if (!location) {
-    const title = "Gentlemen Cut & Stitch | Gurugram Boutiques - The Raymond Shop";
+    const title = "Gentlemen Cut & Stitch | Raymond & Bespoke Tailoring, Gurugram";
     const description =
-      "Explore all 4 Gentlemen Cut & Stitch (The Raymond Shop) bespoke tailoring and imported fabric boutiques across Sector 109, Sector 70, Sector 83, and Sector 67 in Gurugram.";
+      "Visit 4 Gentlemen Cut & Stitch (The Raymond Shop) boutiques in Sector 109, 70, 83 & 67, Gurugram for bespoke tailoring & Raymond fabrics. Open 11 AM-9 PM.";
+    const keywords = [
+      ...new Set(rawData.locations.flatMap((loc) => loc.keywords)),
+    ].join(", ");
     const canonical = `${SITE_URL}/`;
     const image = `${SITE_URL}/images/web-hero.jpg`;
+    const imageAlt = HOME_HERO_ALT;
+    const imageWidth = 1066;
+    const imageHeight = 1600;
+    const geoPosition = `${DEFAULT_GEO.lat};${DEFAULT_GEO.lng}`;
+    const icbm = `${DEFAULT_GEO.lat}, ${DEFAULT_GEO.lng}`;
 
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
+        buildWebSiteSchema(),
         buildOrganizationSchema(),
+        {
+          "@type": "CollectionPage",
+          "@id": `${SITE_URL}/#webpage`,
+          url: canonical,
+          name: title,
+          description,
+          keywords,
+          inLanguage: "en-IN",
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+          about: { "@id": `${SITE_URL}/#organization` },
+          primaryImageOfPage: {
+            "@type": "ImageObject",
+            url: image,
+            width: imageWidth,
+            height: imageHeight,
+            caption: imageAlt,
+          },
+        },
         {
           "@type": "ItemList",
           "@id": `${SITE_URL}/#locations`,
@@ -108,23 +192,73 @@ export function getSeoPayload(location) {
           })),
         },
         ...rawData.locations.map((loc) => buildStoreSchema(loc)),
+        {
+          "@type": "FAQPage",
+          "@id": `${SITE_URL}/#faq`,
+          mainEntity: rawData.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        },
       ],
     };
 
-    return { title, description, canonical, image, jsonLd };
+    return {
+      title,
+      description,
+      keywords,
+      canonical,
+      image,
+      imageAlt,
+      imageWidth,
+      imageHeight,
+      geoPosition,
+      icbm,
+      jsonLd,
+    };
   }
 
   const canonical = `${SITE_URL}/locations/${location.slug}`;
   const title = `${rawData.brand.name}, ${location.shortName} | ${location.mall}, Gurugram`;
   const ratingText =
-    location.rating !== null ? `Rated ${location.rating.toFixed(1)}/5 on Google Maps. ` : "";
-  const description = `Visit ${rawData.brand.name} at ${location.shortAddress}. ${ratingText}Hours: ${location.hoursToday}. Bespoke tailoring and imported Raymond & Siyaram fabrics.`;
+    location.rating !== null ? `Rated ${location.rating.toFixed(1)}/5. ` : "";
+  const description = `Visit ${rawData.brand.name} at ${location.mall}, ${location.sector}. ${ratingText}Open ${location.hoursToday}. Bespoke tailoring & Raymond fabrics.`;
+  const keywords = location.keywords.join(", ");
   const image = `${SITE_URL}${location.image}`;
+  const imageAlt = location.imageAlt;
+  const imageWidth = location.imageWidth;
+  const imageHeight = location.imageHeight;
+  const coords = location.coordinates ?? DEFAULT_GEO;
+  const geoPosition = `${coords.lat};${coords.lng}`;
+  const icbm = `${coords.lat}, ${coords.lng}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      buildWebSiteSchema(),
       buildOrganizationSchema(),
+      {
+        "@type": "WebPage",
+        "@id": `${canonical}#webpage`,
+        url: canonical,
+        name: title,
+        description,
+        keywords,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${canonical}#store` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: image,
+          width: imageWidth,
+          height: imageHeight,
+          caption: imageAlt,
+        },
+      },
       buildStoreSchema(location),
       {
         "@type": "BreadcrumbList",
@@ -146,5 +280,17 @@ export function getSeoPayload(location) {
     ],
   };
 
-  return { title, description, canonical, image, jsonLd };
+  return {
+    title,
+    description,
+    keywords,
+    canonical,
+    image,
+    imageAlt,
+    imageWidth,
+    imageHeight,
+    geoPosition,
+    icbm,
+    jsonLd,
+  };
 }

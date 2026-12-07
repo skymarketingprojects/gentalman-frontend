@@ -1,33 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://gentlemencutnstich.in/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://gentlemencutnstich.in/images/web-hero.jpg</image:loc>
+      <image:title>Bespoke embroidered black bandhgala suit at Gentlemen Cut &amp; Stitch, The Raymond Shop Gurugram</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://gentlemencutnstich.in/locations/sector-109</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://gentlemencutnstich.in/images/Sector-109.png</image:loc>
+      <image:title>Gentlemen Cut &amp; Stitch The Raymond Shop showroom at Conscient One Mall, Sector 109, Dwarka Expressway, Gurugram displaying bespoke suits and imported fabrics</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://gentlemencutnstich.in/locations/sector-70</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://gentlemencutnstich.in/images/Sector-70.png</image:loc>
+      <image:title>Gentlemen Cut &amp; Stitch Raymond and Siyaram showroom at Reach 3 Roads, Sector 70, Gurugram showcasing custom menswear and suiting fabrics</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://gentlemencutnstich.in/locations/sector-83</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://gentlemencutnstich.in/images/Sector-83.png</image:loc>
+      <image:title>Gentlemen Cut &amp; Stitch Raymond boutique established in 2018 at Sapphire 83 Mall, Sector 83, Gurugram featuring wedding and ethnic menswear</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://gentlemencutnstich.in/locations/sector-67</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://gentlemencutnstich.in/images/Sector-67.png</image:loc>
+      <image:title>Gentlemen Cut &amp; Stitch bespoke tailoring boutique at M3M Urbana Premium, Golf Course Extension Road, Sector 67, Gurugram</image:title>
+    </image:image>
   </url>
 </urlset>

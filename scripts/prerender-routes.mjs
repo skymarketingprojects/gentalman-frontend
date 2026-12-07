@@ -19,18 +19,47 @@ function replaceTag(html, regex, replacement) {
 }
 
 function injectSeo(templateHtml, location) {
-  const { title, description, canonical, image, jsonLd } = getSeoPayload(location);
+  const {
+    title,
+    description,
+    keywords,
+    canonical,
+    image,
+    imageAlt,
+    imageWidth,
+    imageHeight,
+    geoPosition,
+    icbm,
+    jsonLd,
+  } = getSeoPayload(location);
   const safeTitle = escapeHtml(title);
   const safeDesc = escapeHtml(description);
+  const safeKeywords = escapeHtml(keywords);
   const safeCanon = escapeHtml(canonical);
   const safeImage = escapeHtml(image);
+  const safeImageAlt = escapeHtml(imageAlt);
 
   let out = templateHtml;
   out = replaceTag(out, /<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`);
   out = replaceTag(
     out,
-    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
+    /<meta\s+name="description"[\s\S]*?content="[^"]*"\s*\/?>/,
     `<meta name="description" content="${safeDesc}" />`
+  );
+  out = replaceTag(
+    out,
+    /<meta\s+name="keywords"[\s\S]*?content="[^"]*"\s*\/?>/,
+    `<meta name="keywords" content="${safeKeywords}" />`
+  );
+  out = replaceTag(
+    out,
+    /<meta\s+name="geo\.position"\s+content="[^"]*"\s*\/?>/,
+    `<meta name="geo.position" content="${escapeHtml(geoPosition)}" />`
+  );
+  out = replaceTag(
+    out,
+    /<meta\s+name="ICBM"\s+content="[^"]*"\s*\/?>/,
+    `<meta name="ICBM" content="${escapeHtml(icbm)}" />`
   );
   out = replaceTag(
     out,
@@ -39,12 +68,12 @@ function injectSeo(templateHtml, location) {
   );
   out = replaceTag(
     out,
-    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
+    /<meta\s+property="og:title"[\s\S]*?content="[^"]*"\s*\/?>/,
     `<meta property="og:title" content="${safeTitle}" />`
   );
   out = replaceTag(
     out,
-    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
+    /<meta\s+property="og:description"[\s\S]*?content="[^"]*"\s*\/?>/,
     `<meta property="og:description" content="${safeDesc}" />`
   );
   out = replaceTag(
@@ -54,24 +83,51 @@ function injectSeo(templateHtml, location) {
   );
   out = replaceTag(
     out,
-    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/,
+    /<meta\s+property="og:image"[\s\S]*?content="[^"]*"\s*\/?>/,
     `<meta property="og:image" content="${safeImage}" />`
   );
   out = replaceTag(
     out,
-    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
+    /<meta\s+property="og:image:alt"[\s\S]*?content="[^"]*"\s*\/?>/,
+    `<meta property="og:image:alt" content="${safeImageAlt}" />`
+  );
+  out = replaceTag(
+    out,
+    /<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:image:width" content="${imageWidth}" />`
+  );
+  out = replaceTag(
+    out,
+    /<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:image:height" content="${imageHeight}" />`
+  );
+  out = replaceTag(
+    out,
+    /<meta\s+name="twitter:title"[\s\S]*?content="[^"]*"\s*\/?>/,
     `<meta name="twitter:title" content="${safeTitle}" />`
   );
   out = replaceTag(
     out,
-    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
+    /<meta\s+name="twitter:description"[\s\S]*?content="[^"]*"\s*\/?>/,
     `<meta name="twitter:description" content="${safeDesc}" />`
   );
   out = replaceTag(
     out,
-    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
+    /<meta\s+name="twitter:image"[\s\S]*?content="[^"]*"\s*\/?>/,
     `<meta name="twitter:image" content="${safeImage}" />`
   );
+  out = replaceTag(
+    out,
+    /<meta\s+name="twitter:image:alt"[\s\S]*?content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:image:alt" content="${safeImageAlt}" />`
+  );
+  if (location) {
+    out = replaceTag(
+      out,
+      /<link\s+rel="preload"\s+as="image"\s+href="[^"]*"\s+fetchpriority="high"\s*\/?>/,
+      `<link rel="preload" as="image" href="${escapeHtml(location.image)}" fetchpriority="high" />`
+    );
+  }
   out = replaceTag(
     out,
     /<script id="seo-json-ld" type="application\/ld\+json">[\s\S]*?<\/script>/,
@@ -79,11 +135,11 @@ function injectSeo(templateHtml, location) {
   );
 
   const noscriptHtml = location
-    ? `<noscript><main><h1>${escapeHtml(location.title)}</h1><p>${escapeHtml(location.address)}</p><p>${escapeHtml(location.hoursNote)}</p><p>Phone: ${escapeHtml(location.phone)}</p><p><a href="/">All Gurugram Locations</a></p></main></noscript>`
-    : `<noscript><main><h1>${escapeHtml(rawData.brand.name)} - Gurugram Boutiques</h1><ul>${rawData.locations
+    ? `<noscript><main><h1>${escapeHtml(location.title)}</h1><p>${escapeHtml(location.address)}</p><p>${escapeHtml(location.hoursNote)}</p><p>Phone: ${escapeHtml(location.phone)}</p><ul>${location.services.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul><p><a href="/">All Gurugram Locations</a></p></main></noscript>`
+    : `<noscript><main><h1>${escapeHtml(rawData.brand.name)} — ${escapeHtml(rawData.brand.subtitle)} Gurugram</h1><p>${escapeHtml(rawData.brand.hoursSummary)}</p><ul>${rawData.locations
         .map(
           (loc) =>
-            `<li><a href="/locations/${escapeHtml(loc.slug)}">${escapeHtml(loc.title)}</a> - ${escapeHtml(loc.address)}</li>`
+            `<li><a href="/locations/${escapeHtml(loc.slug)}">${escapeHtml(loc.title)}</a> — ${escapeHtml(loc.address)} (${escapeHtml(loc.hoursToday)})</li>`
         )
         .join("")}</ul></main></noscript>`;
 
@@ -94,15 +150,23 @@ function injectSeo(templateHtml, location) {
 function buildSitemapXml() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
-    { loc: `${SITE_URL}/`, priority: "1.0" },
+    {
+      loc: `${SITE_URL}/`,
+      priority: "1.0",
+      imageLoc: `${SITE_URL}/images/web-hero.jpg`,
+      imageTitle: "Bespoke embroidered black bandhgala suit at Gentlemen Cut & Stitch, The Raymond Shop Gurugram",
+    },
     ...rawData.locations.map((loc) => ({
       loc: `${SITE_URL}/locations/${loc.slug}`,
       priority: loc.gmbVerified ? "0.9" : "0.8",
+      imageLoc: `${SITE_URL}${loc.image}`,
+      imageTitle: loc.imageAlt,
     })),
   ];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls
   .map(
     (u) => `  <url>
@@ -110,6 +174,10 @@ ${urls
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${u.priority}</priority>
+    <image:image>
+      <image:loc>${escapeHtml(u.imageLoc)}</image:loc>
+      <image:title>${escapeHtml(u.imageTitle)}</image:title>
+    </image:image>
   </url>`
   )
   .join("\n")}

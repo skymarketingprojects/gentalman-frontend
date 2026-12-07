@@ -175,6 +175,12 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-[100dvh] bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[2px] focus:bg-[var(--btn-bg)] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[var(--btn-fg)]"
+        >
+          Skip to main content
+        </a>
         <Navbar
           currentSlug={currentSlug}
           theme={theme}
