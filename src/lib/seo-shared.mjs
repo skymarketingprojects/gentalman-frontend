@@ -18,7 +18,11 @@ function buildStoreSchema(location) {
     url: canonicalUrl,
     image: `${SITE_URL}${location.image}`,
     keywords: location.keywords.join(", "),
-    telephone: "+91-96494-17777",
+    telephone: location.phoneHref
+      ? location.phoneHref
+          .replace(/^tel:/, "")
+          .replace(/^\+91(\d{5})(\d{5})$/, "+91-$1-$2")
+      : "+91-96494-17777",
     email: rawData.brand.email,
     priceRange: "$$",
     areaServed: {
