@@ -252,7 +252,7 @@ function LocationCard({
       }`}
     >
       <a
-        href={`/locations/${location.slug}`}
+        href={`/locations/${location.slug}/`}
         onClick={(e) => {
           e.preventDefault();
           onSelect(location.slug, e.currentTarget);
@@ -323,7 +323,7 @@ function LocationCard({
             }`}
           >
             <a
-              href={`/locations/${location.slug}`}
+              href={`/locations/${location.slug}/`}
               onClick={(e) => {
                 e.preventDefault();
                 onSelect(location.slug, e.currentTarget);
@@ -372,7 +372,7 @@ function LocationCard({
 
         <div className="mt-7 flex items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-5">
           <a
-            href={`/locations/${location.slug}`}
+            href={`/locations/${location.slug}/`}
             onClick={(e) => {
               e.preventDefault();
               onSelect(location.slug, e.currentTarget);

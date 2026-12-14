@@ -1,8 +1,8 @@
 {
-  "trailingSlash": false,
+  "trailingSlash": true,
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/locations/:slug", "destination": "/locations/:slug/index.html" }
+    { "source": "/locations/:slug/", "destination": "/locations/:slug/index.html" }
   ],
   "headers": [
     {

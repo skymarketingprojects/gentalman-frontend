@@ -139,7 +139,7 @@ function injectSeo(templateHtml, location) {
     : `<noscript><main><h1>${escapeHtml(rawData.brand.name)} — ${escapeHtml(rawData.brand.subtitle)} Gurugram</h1><p>${escapeHtml(rawData.brand.hoursSummary)}</p><ul>${rawData.locations
         .map(
           (loc) =>
-            `<li><a href="/locations/${escapeHtml(loc.slug)}">${escapeHtml(loc.title)}</a> — ${escapeHtml(loc.address)} (${escapeHtml(loc.hoursToday)})</li>`
+            `<li><a href="/locations/${escapeHtml(loc.slug)}/">${escapeHtml(loc.title)}</a> — ${escapeHtml(loc.address)} (${escapeHtml(loc.hoursToday)})</li>`
         )
         .join("")}</ul></main></noscript>`;
 
@@ -157,7 +157,7 @@ function buildSitemapXml() {
       imageTitle: "Bespoke embroidered black bandhgala suit at Gentlemen Cut & Stitch, The Raymond Shop Gurugram",
     },
     ...rawData.locations.map((loc) => ({
-      loc: `${SITE_URL}/locations/${loc.slug}`,
+      loc: `${SITE_URL}/locations/${loc.slug}/`,
       priority: loc.gmbVerified ? "0.9" : "0.8",
       imageLoc: `${SITE_URL}${loc.image}`,
       imageTitle: loc.imageAlt,

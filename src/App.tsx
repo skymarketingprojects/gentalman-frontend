@@ -106,7 +106,7 @@ export function App() {
       }
 
       const updateHistory = () => {
-        const nextUrl = targetSlug ? `/locations/${targetSlug}` : "/";
+        const nextUrl = targetSlug ? `/locations/${targetSlug}/` : "/";
         try {
           if (window.location.protocol !== "file:") {
             window.history.pushState({ slug: targetSlug }, "", nextUrl);

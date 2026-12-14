@@ -7,7 +7,7 @@ const HOME_HERO_ALT =
   "Bespoke embroidered black bandhgala suit tailored by Gentlemen Cut & Stitch, The Raymond Shop in Gurugram";
 
 function buildStoreSchema(location) {
-  const canonicalUrl = `${SITE_URL}/locations/${location.slug}`;
+  const canonicalUrl = `${SITE_URL}/locations/${location.slug}/`;
 
   const schema = {
     "@type": "ClothingStore",
@@ -192,7 +192,7 @@ export function getSeoPayload(location) {
             "@type": "ListItem",
             position: idx + 1,
             name: loc.title,
-            url: `${SITE_URL}/locations/${loc.slug}`,
+            url: `${SITE_URL}/locations/${loc.slug}/`,
           })),
         },
         ...rawData.locations.map((loc) => buildStoreSchema(loc)),
@@ -226,7 +226,7 @@ export function getSeoPayload(location) {
     };
   }
 
-  const canonical = `${SITE_URL}/locations/${location.slug}`;
+  const canonical = `${SITE_URL}/locations/${location.slug}/`;
   const title = `${rawData.brand.name}, ${location.shortName} | ${location.mall}, Gurugram`;
   const ratingText =
     location.rating !== null ? `Rated ${location.rating.toFixed(1)}/5. ` : "";

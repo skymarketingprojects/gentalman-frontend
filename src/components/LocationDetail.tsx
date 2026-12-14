@@ -489,7 +489,7 @@ export function LocationDetail({
             {siblingLocations.map((sibling) => (
               <a
                 key={sibling.slug}
-                href={`/locations/${sibling.slug}`}
+                href={`/locations/${sibling.slug}/`}
                 onClick={(e) => {
                   e.preventDefault();
                   onSelectLocation(sibling.slug, e.currentTarget);

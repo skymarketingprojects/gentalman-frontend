@@ -40,7 +40,7 @@ export function Footer({ onSelectLocation, onNavigateHome }: FooterProps) {
               {LOCATIONS.map((loc) => (
                 <li key={loc.slug}>
                   <a
-                    href={`/locations/${loc.slug}`}
+                    href={`/locations/${loc.slug}/`}
                     onClick={(e) => {
                       e.preventDefault();
                       onSelectLocation(loc.slug);
