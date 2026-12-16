@@ -111,9 +111,9 @@ function buildOrganizationSchema() {
     url: `${SITE_URL}/`,
     logo: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/images/brand-logo.jpeg`,
-      width: 184,
-      height: 61,
+      url: `${SITE_URL}/icon-512.png`,
+      width: 512,
+      height: 512,
     },
     email: rawData.brand.email,
     telephone: "+91-96494-17777",
