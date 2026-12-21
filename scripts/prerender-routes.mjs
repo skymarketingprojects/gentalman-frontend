@@ -18,7 +18,12 @@ function replaceTag(html, regex, replacement) {
   return regex.test(html) ? html.replace(regex, () => replacement) : html;
 }
 
-function injectSeo(templateHtml, location) {
+function injectSeo(templateHtml, target) {
+  const sector83 =
+    rawData.locations.find((loc) => loc.slug === "sector-83") ??
+    rawData.locations[0];
+  const isContact = target === "contact";
+  const location = isContact ? null : target;
   const {
     title,
     description,
@@ -31,7 +36,7 @@ function injectSeo(templateHtml, location) {
     geoPosition,
     icbm,
     jsonLd,
-  } = getSeoPayload(location);
+  } = getSeoPayload(target);
   const safeTitle = escapeHtml(title);
   const safeDesc = escapeHtml(description);
   const safeKeywords = escapeHtml(keywords);
@@ -121,11 +126,12 @@ function injectSeo(templateHtml, location) {
     /<meta\s+name="twitter:image:alt"[\s\S]*?content="[^"]*"\s*\/?>/,
     `<meta name="twitter:image:alt" content="${safeImageAlt}" />`
   );
-  if (location) {
+  const preloadImage = isContact ? sector83.image : location?.image;
+  if (preloadImage) {
     out = replaceTag(
       out,
       /<link\s+rel="preload"\s+as="image"\s+href="[^"]*"\s+fetchpriority="high"\s*\/?>/,
-      `<link rel="preload" as="image" href="${escapeHtml(location.image)}" fetchpriority="high" />`
+      `<link rel="preload" as="image" href="${escapeHtml(preloadImage)}" fetchpriority="high" />`
     );
   }
   out = replaceTag(
@@ -134,14 +140,16 @@ function injectSeo(templateHtml, location) {
     `<script id="seo-json-ld" type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
   );
 
-  const noscriptHtml = location
-    ? `<noscript><main><h1>${escapeHtml(location.title)}</h1><p>${escapeHtml(location.address)}</p><p>${escapeHtml(location.hoursNote)}</p><p>Phone: ${escapeHtml(location.phone)}</p><ul>${location.services.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul><p><a href="/">All Gurugram Locations</a></p></main></noscript>`
-    : `<noscript><main><h1>${escapeHtml(rawData.brand.name)} — ${escapeHtml(rawData.brand.subtitle)} Gurugram</h1><p>${escapeHtml(rawData.brand.hoursSummary)}</p><ul>${rawData.locations
-        .map(
-          (loc) =>
-            `<li><a href="/locations/${escapeHtml(loc.slug)}/">${escapeHtml(loc.title)}</a> — ${escapeHtml(loc.address)} (${escapeHtml(loc.hoursToday)})</li>`
-        )
-        .join("")}</ul></main></noscript>`;
+  const noscriptHtml = isContact
+    ? `<noscript><main><h1>Contact ${escapeHtml(rawData.brand.name)} — ${escapeHtml(sector83.shortName)}</h1><p>${escapeHtml(sector83.address)}</p><p>${escapeHtml(sector83.hoursNote)}</p><p>Phone: ${escapeHtml(sector83.phone)}</p><p>Email: ${escapeHtml(rawData.brand.email)}</p><ul>${sector83.services.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul><p><a href="/">All Gurugram Locations</a></p></main></noscript>`
+    : location
+      ? `<noscript><main><h1>${escapeHtml(location.title)}</h1><p>${escapeHtml(location.address)}</p><p>${escapeHtml(location.hoursNote)}</p><p>Phone: ${escapeHtml(location.phone)}</p><ul>${location.services.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul><p><a href="/">All Gurugram Locations</a></p></main></noscript>`
+      : `<noscript><main><h1>${escapeHtml(rawData.brand.name)} — ${escapeHtml(rawData.brand.subtitle)} Gurugram</h1><p>${escapeHtml(rawData.brand.hoursSummary)}</p><ul>${rawData.locations
+          .map(
+            (loc) =>
+              `<li><a href="/locations/${escapeHtml(loc.slug)}/">${escapeHtml(loc.title)}</a> — ${escapeHtml(loc.address)} (${escapeHtml(loc.hoursToday)})</li>`
+          )
+          .join("")}<li><a href="/contact/">Contact ${escapeHtml(rawData.brand.name)} (${escapeHtml(sector83.shortName)})</a> — ${escapeHtml(sector83.phone)}</li></ul></main></noscript>`;
 
   out = out.replace('<div id="root"></div>', `<div id="root"></div>\n    ${noscriptHtml}`);
   return out;
@@ -149,12 +157,21 @@ function injectSeo(templateHtml, location) {
 
 function buildSitemapXml() {
   const today = new Date().toISOString().slice(0, 10);
+  const sector83 =
+    rawData.locations.find((loc) => loc.slug === "sector-83") ??
+    rawData.locations[0];
   const urls = [
     {
       loc: `${SITE_URL}/`,
       priority: "1.0",
       imageLoc: `${SITE_URL}/images/web-hero.jpg`,
       imageTitle: "Bespoke embroidered black bandhgala suit at Gentlemen Cut & Stitch, The Raymond Shop Gurugram",
+    },
+    {
+      loc: `${SITE_URL}/contact/`,
+      priority: "0.9",
+      imageLoc: `${SITE_URL}${sector83.image}`,
+      imageTitle: sector83.imageAlt,
     },
     ...rawData.locations.map((loc) => ({
       loc: `${SITE_URL}/locations/${loc.slug}/`,
@@ -197,11 +214,16 @@ for (const location of rawData.locations) {
   fs.writeFileSync(path.join(routeDir, "index.html"), injectSeo(baseHtml, location), "utf8");
 }
 
-// 3. Keep dist/sitemap.xml and public/sitemap.xml synced
+// 3. Emit static contact HTML file: dist/contact/index.html
+const contactDir = path.join(distDir, "contact");
+fs.mkdirSync(contactDir, { recursive: true });
+fs.writeFileSync(path.join(contactDir, "index.html"), injectSeo(baseHtml, "contact"), "utf8");
+
+// 4. Keep dist/sitemap.xml and public/sitemap.xml synced
 const sitemapXml = buildSitemapXml();
 fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemapXml, "utf8");
 fs.writeFileSync(path.resolve("public", "sitemap.xml"), sitemapXml, "utf8");
 
 console.log(
-  `Pre-rendered SEO metadata for / and ${rawData.locations.length} location routes.`
+  `Pre-rendered SEO metadata for /, /contact/, and ${rawData.locations.length} location routes.`
 );

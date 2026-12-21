@@ -34,7 +34,7 @@ function upsertJsonLd(data: unknown) {
   el.textContent = JSON.stringify(data);
 }
 
-export function applyRouteSeo(location: LocationItem | undefined) {
+export function applyRouteSeo(target: LocationItem | "contact" | undefined) {
   const {
     title,
     description,
@@ -47,7 +47,7 @@ export function applyRouteSeo(location: LocationItem | undefined) {
     geoPosition,
     icbm,
     jsonLd,
-  } = getSeoPayload(location ?? null);
+  } = getSeoPayload(target ?? null);
 
   document.title = title;
   upsertCanonical(canonical);

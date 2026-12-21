@@ -7,27 +7,41 @@ import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { LocationsIndex } from "./components/LocationsIndex";
 import { LocationDetail } from "./components/LocationDetail";
+import { ContactPage } from "./components/ContactPage";
 
-function parseRouteFromWindow(): string | null {
+type AppRoute =
+  | { type: "home" }
+  | { type: "contact" }
+  | { type: "location"; slug: string };
+
+function parseRouteFromWindow(): AppRoute {
   const hash = window.location.hash;
+  if (hash === "#/contact" || hash === "#/contact/") {
+    return { type: "contact" };
+  }
   if (hash.startsWith("#/locations/")) {
     const slug = hash.slice("#/locations/".length).replace(/\/+$/, "");
-    if (getLocationBySlug(slug)) return slug;
+    if (getLocationBySlug(slug)) return { type: "location", slug };
   }
 
-  const pathname = window.location.pathname;
+  const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (pathname === "/contact") {
+    return { type: "contact" };
+  }
   if (pathname.startsWith("/locations/")) {
-    const slug = pathname.slice("/locations/".length).replace(/\/+$/, "");
-    if (getLocationBySlug(slug)) return slug;
+    const slug = pathname.slice("/locations/".length);
+    if (getLocationBySlug(slug)) return { type: "location", slug };
   }
 
-  return null;
+  return { type: "home" };
+}
+
+function routeKey(route: AppRoute): string {
+  return route.type === "location" ? `location:${route.slug}` : route.type;
 }
 
 export function App() {
-  const [currentSlug, setCurrentSlug] = useState<string | null>(() =>
-    parseRouteFromWindow()
-  );
+  const [route, setRoute] = useState<AppRoute>(() => parseRouteFromWindow());
   const [transitioningSlug, setTransitioningSlug] = useState<string | null>(
     null
   );
@@ -37,15 +51,20 @@ export function App() {
 
   // Sync document title, meta tags, canonical URL, and JSON-LD per route
   useEffect(() => {
-    const active = currentSlug ? getLocationBySlug(currentSlug) : undefined;
-    applyRouteSeo(active);
-  }, [currentSlug]);
+    if (route.type === "contact") {
+      applyRouteSeo("contact");
+    } else if (route.type === "location") {
+      applyRouteSeo(getLocationBySlug(route.slug));
+    } else {
+      applyRouteSeo(undefined);
+    }
+  }, [route]);
 
   // Listen to browser back/forward navigation
   useEffect(() => {
     const handlePop = () => {
-      const nextSlug = parseRouteFromWindow();
-      const apply = () => setCurrentSlug(nextSlug);
+      const nextRoute = parseRouteFromWindow();
+      const apply = () => setRoute(nextRoute);
 
       if (typeof document.startViewTransition === "function") {
         const transition = document.startViewTransition(() => {
@@ -97,34 +116,41 @@ export function App() {
   }, []);
 
   const navigateWithTransition = useCallback(
-    (targetSlug: string | null, scrollTarget?: "directory") => {
-      if (targetSlug === currentSlug) {
-        if (targetSlug === null && scrollTarget === "directory") {
+    (target: AppRoute, scrollTarget?: "directory") => {
+      if (routeKey(target) === routeKey(route)) {
+        if (target.type === "home" && scrollTarget === "directory") {
           scrollToDirectory();
         }
         return;
       }
 
       const updateHistory = () => {
-        const nextUrl = targetSlug ? `/locations/${targetSlug}/` : "/";
+        const nextUrl =
+          target.type === "location"
+            ? `/locations/${target.slug}/`
+            : target.type === "contact"
+              ? "/contact/"
+              : "/";
+        const nextHash =
+          target.type === "location"
+            ? `#/locations/${target.slug}`
+            : target.type === "contact"
+              ? "#/contact"
+              : "#/";
         try {
           if (window.location.protocol !== "file:") {
-            window.history.pushState({ slug: targetSlug }, "", nextUrl);
+            window.history.pushState({ route: target }, "", nextUrl);
           } else {
-            window.location.hash = targetSlug
-              ? `#/locations/${targetSlug}`
-              : "#/";
+            window.location.hash = nextHash;
           }
         } catch {
-          window.location.hash = targetSlug
-            ? `#/locations/${targetSlug}`
-            : "#/";
+          window.location.hash = nextHash;
         }
       };
 
       const commit = () => {
         flushSync(() => {
-          setCurrentSlug(targetSlug);
+          setRoute(target);
         });
         window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
       };
@@ -137,7 +163,12 @@ export function App() {
         !prefersReduced &&
         typeof document.startViewTransition === "function"
       ) {
-        const activeSlug = targetSlug ?? currentSlug;
+        const activeSlug =
+          target.type === "location"
+            ? target.slug
+            : route.type === "location"
+              ? route.slug
+              : null;
         flushSync(() => {
           setTransitioningSlug(activeSlug);
         });
@@ -167,10 +198,11 @@ export function App() {
         });
       }
     },
-    [currentSlug, scrollToDirectory]
+    [route, scrollToDirectory]
   );
 
-  const activeLocation = currentSlug ? getLocationBySlug(currentSlug) : null;
+  const activeLocation =
+    route.type === "location" ? getLocationBySlug(route.slug) : null;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -182,29 +214,46 @@ export function App() {
           Skip to main content
         </a>
         <Navbar
-          currentSlug={currentSlug}
+          activeRoute={route.type}
           theme={theme}
           onToggleTheme={toggleTheme}
-          onNavigateHome={() => navigateWithTransition(null)}
-          onNavigateLocations={() => navigateWithTransition(null, "directory")}
+          onNavigateHome={() => navigateWithTransition({ type: "home" })}
+          onNavigateLocations={() =>
+            navigateWithTransition({ type: "home" }, "directory")
+          }
+          onNavigateContact={() => navigateWithTransition({ type: "contact" })}
         />
 
-        {activeLocation ? (
+        {route.type === "contact" ? (
+          <ContactPage
+            onNavigateHome={() => navigateWithTransition({ type: "home" })}
+            onSelectLocation={(slug) =>
+              navigateWithTransition({ type: "location", slug })
+            }
+          />
+        ) : activeLocation ? (
           <LocationDetail
             location={activeLocation}
-            onNavigateHome={() => navigateWithTransition(null)}
-            onSelectLocation={(slug) => navigateWithTransition(slug)}
+            onNavigateHome={() => navigateWithTransition({ type: "home" })}
+            onSelectLocation={(slug) =>
+              navigateWithTransition({ type: "location", slug })
+            }
           />
         ) : (
           <LocationsIndex
             transitioningSlug={transitioningSlug}
-            onSelectLocation={(slug) => navigateWithTransition(slug)}
+            onSelectLocation={(slug) =>
+              navigateWithTransition({ type: "location", slug })
+            }
           />
         )}
 
         <Footer
-          onNavigateHome={() => navigateWithTransition(null)}
-          onSelectLocation={(slug) => navigateWithTransition(slug)}
+          onNavigateHome={() => navigateWithTransition({ type: "home" })}
+          onNavigateContact={() => navigateWithTransition({ type: "contact" })}
+          onSelectLocation={(slug) =>
+            navigateWithTransition({ type: "location", slug })
+          }
         />
       </div>
     </MotionConfig>

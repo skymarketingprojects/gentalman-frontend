@@ -144,8 +144,8 @@ function buildWebSiteSchema() {
   };
 }
 
-export function getSeoPayload(location) {
-  if (!location) {
+export function getSeoPayload(target) {
+  if (!target) {
     const title = "Gentlemen Cut & Stitch | Raymond & Bespoke Tailoring, Gurugram";
     const description =
       "Visit 4 Gentlemen Cut & Stitch (The Raymond Shop) boutiques in Sector 109, 70, 83 & 67, Gurugram for bespoke tailoring & Raymond fabrics. Open 11 AM-9 PM.";
@@ -226,6 +226,84 @@ export function getSeoPayload(location) {
     };
   }
 
+  if (target === "contact") {
+    const sector83 =
+      rawData.locations.find((loc) => loc.slug === "sector-83") ??
+      rawData.locations[0];
+    const canonical = `${SITE_URL}/contact/`;
+    const title = `Contact ${rawData.brand.name} | Sector 83, Gurugram`;
+    const description = `Contact ${rawData.brand.name} (${rawData.brand.subtitle}) at ${sector83.mall}, ${sector83.sector}. Call ${sector83.phone}. Open ${sector83.hoursToday}.`;
+    const keywords = sector83.keywords.join(", ");
+    const image = `${SITE_URL}${sector83.image}`;
+    const imageAlt = sector83.imageAlt;
+    const imageWidth = sector83.imageWidth;
+    const imageHeight = sector83.imageHeight;
+    const coords = sector83.coordinates ?? DEFAULT_GEO;
+    const geoPosition = `${coords.lat};${coords.lng}`;
+    const icbm = `${coords.lat}, ${coords.lng}`;
+    const storeSchema = buildStoreSchema(sector83);
+
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        buildWebSiteSchema(),
+        buildOrganizationSchema(),
+        {
+          "@type": "ContactPage",
+          "@id": `${canonical}#webpage`,
+          url: canonical,
+          name: title,
+          description,
+          keywords,
+          inLanguage: "en-IN",
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+          about: { "@id": storeSchema["@id"] },
+          mainEntity: { "@id": storeSchema["@id"] },
+          primaryImageOfPage: {
+            "@type": "ImageObject",
+            url: image,
+            width: imageWidth,
+            height: imageHeight,
+            caption: imageAlt,
+          },
+        },
+        storeSchema,
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "All Locations",
+              item: `${SITE_URL}/`,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Contact",
+              item: canonical,
+            },
+          ],
+        },
+      ],
+    };
+
+    return {
+      title,
+      description,
+      keywords,
+      canonical,
+      image,
+      imageAlt,
+      imageWidth,
+      imageHeight,
+      geoPosition,
+      icbm,
+      jsonLd,
+    };
+  }
+
+  const location = target;
   const canonical = `${SITE_URL}/locations/${location.slug}/`;
   const title = `${rawData.brand.name}, ${location.shortName} | ${location.mall}, Gurugram`;
   const ratingText =

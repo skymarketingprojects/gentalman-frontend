@@ -2,19 +2,21 @@ import { Moon, Phone, Sun } from "@phosphor-icons/react";
 import { BRAND_INFO } from "../data/locations";
 
 interface NavbarProps {
-  currentSlug: string | null;
+  activeRoute: "home" | "contact" | "location";
   theme: "light" | "dark";
   onToggleTheme: () => void;
   onNavigateHome: () => void;
   onNavigateLocations: () => void;
+  onNavigateContact: () => void;
 }
 
 export function Navbar({
-  currentSlug,
+  activeRoute,
   theme,
   onToggleTheme,
   onNavigateHome,
   onNavigateLocations,
+  onNavigateContact,
 }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/92 backdrop-blur-md">
@@ -56,14 +58,30 @@ export function Navbar({
               e.preventDefault();
               onNavigateLocations();
             }}
-            aria-current={currentSlug === null ? "page" : undefined}
-            className={`whitespace-nowrap border-b-2 py-1 text-sm font-medium transition-colors ${
-              currentSlug === null
+            aria-current={activeRoute === "home" ? "page" : undefined}
+            className={`whitespace-nowrap border-b-2 py-1 text-xs sm:text-sm font-medium transition-colors ${
+              activeRoute === "home"
                 ? "border-[var(--accent-crimson)] text-[var(--text-primary)]"
                 : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
-            All Locations
+            <span className="hidden sm:inline">All </span>Locations
+          </a>
+
+          <a
+            href="/contact/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateContact();
+            }}
+            aria-current={activeRoute === "contact" ? "page" : undefined}
+            className={`whitespace-nowrap border-b-2 py-1 text-xs sm:text-sm font-medium transition-colors ${
+              activeRoute === "contact"
+                ? "border-[var(--accent-crimson)] text-[var(--text-primary)]"
+                : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            Contact
           </a>
 
           <button
@@ -85,10 +103,11 @@ export function Navbar({
 
           <a
             href={BRAND_INFO.primaryPhoneHref}
-            className="tactile-press inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] bg-[var(--btn-bg)] px-4 text-xs font-semibold tracking-wide text-[var(--btn-fg)] uppercase transition-colors hover:bg-[var(--btn-hover)]"
+            className="tactile-press inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] bg-[var(--btn-bg)] px-3 sm:px-4 text-xs font-semibold tracking-wide text-[var(--btn-fg)] uppercase transition-colors hover:bg-[var(--btn-hover)]"
           >
             <Phone size={15} weight="regular" aria-hidden="true" />
-            <span>Call Concierge</span>
+            <span className="hidden sm:inline">Call Concierge</span>
+            <span className="sm:hidden">Call</span>
           </a>
         </nav>
       </div>

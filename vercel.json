@@ -2,6 +2,7 @@
   "trailingSlash": true,
   "cleanUrls": true,
   "rewrites": [
+    { "source": "/contact/", "destination": "/contact/index.html" },
     { "source": "/locations/:slug/", "destination": "/locations/:slug/index.html" }
   ],
   "headers": [

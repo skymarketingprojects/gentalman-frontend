@@ -4,9 +4,14 @@ import { BRAND_INFO, LOCATIONS } from "../data/locations";
 interface FooterProps {
   onSelectLocation: (slug: string) => void;
   onNavigateHome: () => void;
+  onNavigateContact: () => void;
 }
 
-export function Footer({ onSelectLocation, onNavigateHome }: FooterProps) {
+export function Footer({
+  onSelectLocation,
+  onNavigateHome,
+  onNavigateContact,
+}: FooterProps) {
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
       <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-8">
@@ -64,11 +69,23 @@ export function Footer({ onSelectLocation, onNavigateHome }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <a
+                  href="/contact/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateContact();
+                  }}
+                  className="inline-flex items-center gap-2 font-medium text-[var(--text-primary)] hover:text-[var(--accent-crimson)]"
+                >
+                  <span>Contact Sector 83 Desk</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href={BRAND_INFO.primaryPhoneHref}
                   className="inline-flex items-center gap-2 text-[var(--text-primary)] hover:text-[var(--accent-crimson)]"
                 >
                   <Phone size={15} weight="regular" aria-hidden="true" />
-                  <span className="font-mono text-xs">+91 96494 17777</span>
+                  <span className="font-mono text-xs">{BRAND_INFO.phones[0]}</span>
                 </a>
               </li>
               <li>
