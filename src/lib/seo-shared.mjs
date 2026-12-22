@@ -116,10 +116,10 @@ function buildOrganizationSchema() {
       height: 512,
     },
     email: rawData.brand.email,
-    telephone: "+91-96494-17777",
+    telephone: "+91-99907-35000",
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+91-96494-17777",
+      telephone: "+91-99907-35000",
       contactType: "customer service",
       areaServed: "IN",
       availableLanguage: ["English", "Hindi"],

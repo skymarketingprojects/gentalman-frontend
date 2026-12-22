@@ -8,7 +8,7 @@ import {
   SealCheck,
   Star,
 } from "@phosphor-icons/react";
-import { FAQS, LOCATIONS, LocationItem } from "../data/locations";
+import { FAQS, LOCATIONS, LocationItem, getLocationBySlug } from "../data/locations";
 
 interface LocationsIndexProps {
   onSelectLocation: (slug: string, triggerEl?: HTMLElement | null) => void;
@@ -29,6 +29,7 @@ export function LocationsIndex({
 }: LocationsIndexProps) {
   const [activeFilter, setActiveFilter] = useState<FilterMode>("all");
   const reduceMotion = useReducedMotion();
+  const sector83 = getLocationBySlug("sector-83") ?? LOCATIONS[0];
 
   const filteredLocations = useMemo(() => {
     switch (activeFilter) {
@@ -70,11 +71,19 @@ export function LocationsIndex({
               <button
                 type="button"
                 onClick={scrollToDirectory}
-                className="tactile-press inline-flex h-11 items-center gap-2.5 rounded-[2px] bg-[var(--btn-bg)] px-6 text-sm font-semibold tracking-wide text-[var(--btn-fg)] transition-colors hover:bg-[var(--btn-hover)]"
+                className="tactile-press inline-flex h-11 items-center gap-2.5 whitespace-nowrap rounded-[2px] bg-[var(--btn-bg)] px-6 text-sm font-semibold tracking-wide text-[var(--btn-fg)] transition-colors hover:bg-[var(--btn-hover)]"
               >
                 <span>Browse Boutiques</span>
                 <ArrowRight size={16} weight="regular" aria-hidden="true" />
               </button>
+
+              <a
+                href={sector83.phoneHref}
+                className="tactile-press inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-[2px] border border-[var(--border-strong)] bg-transparent px-5 font-mono text-xs font-semibold tracking-wide text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-elevated)]"
+              >
+                <Phone size={15} weight="regular" aria-hidden="true" />
+                <span>{sector83.phone}</span>
+              </a>
             </div>
           </div>
 

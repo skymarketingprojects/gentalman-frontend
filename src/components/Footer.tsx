@@ -1,5 +1,5 @@
 import { ArrowUpRight, EnvelopeSimple, Phone } from "@phosphor-icons/react";
-import { BRAND_INFO, LOCATIONS } from "../data/locations";
+import { BRAND_INFO, LOCATIONS, getLocationBySlug } from "../data/locations";
 
 interface FooterProps {
   onSelectLocation: (slug: string) => void;
@@ -12,6 +12,7 @@ export function Footer({
   onNavigateHome,
   onNavigateContact,
 }: FooterProps) {
+  const sector83 = getLocationBySlug("sector-83") ?? LOCATIONS[0];
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
       <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-8">
@@ -81,11 +82,11 @@ export function Footer({
               </li>
               <li>
                 <a
-                  href={BRAND_INFO.primaryPhoneHref}
+                  href={sector83.phoneHref}
                   className="inline-flex items-center gap-2 text-[var(--text-primary)] hover:text-[var(--accent-crimson)]"
                 >
                   <Phone size={15} weight="regular" aria-hidden="true" />
-                  <span className="font-mono text-xs">{BRAND_INFO.phones[0]}</span>
+                  <span className="font-mono text-xs">{sector83.phone}</span>
                 </a>
               </li>
               <li>
