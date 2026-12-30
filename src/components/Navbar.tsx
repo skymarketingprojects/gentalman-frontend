@@ -1,5 +1,5 @@
 import { Moon, Phone, Sun } from "@phosphor-icons/react";
-import { BRAND_INFO } from "../data/locations";
+import { BRAND_INFO, LOCATIONS, getLocationBySlug } from "../data/locations";
 
 interface NavbarProps {
   activeRoute: "home" | "contact" | "location";
@@ -18,6 +18,7 @@ export function Navbar({
   onNavigateLocations,
   onNavigateContact,
 }: NavbarProps) {
+  const sector83 = getLocationBySlug("sector-83") ?? LOCATIONS[0];
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/92 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-8">
@@ -102,12 +103,13 @@ export function Navbar({
           </button>
 
           <a
-            href={BRAND_INFO.primaryPhoneHref}
-            className="tactile-press inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] bg-[var(--btn-bg)] px-3 sm:px-4 text-xs font-semibold tracking-wide text-[var(--btn-fg)] uppercase transition-colors hover:bg-[var(--btn-hover)]"
+            href={sector83.phoneHref}
+            aria-label={`Call ${sector83.phone}`}
+            className="tactile-press inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] bg-[var(--btn-bg)] px-3 sm:px-4 text-xs font-semibold tracking-wide text-[var(--btn-fg)] transition-colors hover:bg-[var(--btn-hover)]"
           >
             <Phone size={15} weight="regular" aria-hidden="true" />
-            <span className="hidden sm:inline">Call Concierge</span>
-            <span className="sm:hidden">Call</span>
+            <span className="hidden font-mono sm:inline">{sector83.phone}</span>
+            <span className="uppercase sm:hidden">Call</span>
           </a>
         </nav>
       </div>
